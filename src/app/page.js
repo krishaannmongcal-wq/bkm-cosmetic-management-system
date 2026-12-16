@@ -8,8 +8,59 @@ const initialProducts = [
   { id: 3, name: "Cloud Tint Blush", category: "Cheeks", variety: "Peach Bloom", sku: "BKM-CHK-001", price: 349, stock: 9 },
   { id: 4, name: "Precision Brow Pencil", category: "Eyes", variety: "Ash Brown", sku: "BKM-EYE-001", price: 199, stock: 31 },
   { id: 5, name: "Dew Glow Highlighter", category: "Face", variety: "Champagne", sku: "BKM-FAC-002", price: 399, stock: 6 }
+ ,
+  { id: 6, name: "Longwear Liquid Lipstick", category: "Lips", variety: "Brick Rose", sku: "BKM-LIP-002", price: 329, stock: 24 },
+  { id: 7, name: "Hydrating Lip Gloss", category: "Lips", variety: "Clear Shine", sku: "BKM-LIP-003", price: 249, stock: 36 },
+  { id: 8, name: "Sheer Lip Balm Tint", category: "Lips", variety: "Berry", sku: "BKM-LIP-004", price: 179, stock: 28 },
+  { id: 9, name: "Full Coverage Concealer", category: "Face", variety: "Warm Sand", sku: "BKM-FAC-003", price: 279, stock: 21 },
+  { id: 10, name: "Pressed Setting Powder", category: "Face", variety: "Translucent", sku: "BKM-FAC-004", price: 299, stock: 17 },
+  { id: 11, name: "Powder Blush", category: "Cheeks", variety: "Soft Coral", sku: "BKM-CHK-002", price: 289, stock: 26 },
+  { id: 12, name: "Contour and Highlight Duo", category: "Face", variety: "Light Medium", sku: "BKM-FAC-005", price: 429, stock: 13 },
+  { id: 13, name: "Volumizing Mascara", category: "Eyes", variety: "Black", sku: "BKM-EYE-002", price: 259, stock: 32 },
+  { id: 14, name: "Liquid Eyeliner", category: "Eyes", variety: "Jet Black", sku: "BKM-EYE-003", price: 219, stock: 19 },
+  { id: 15, name: "Eyeshadow Palette", category: "Eyes", variety: "Everyday Neutrals", sku: "BKM-EYE-004", price: 549, stock: 11 },
+  { id: 16, name: "Brow Gel", category: "Eyes", variety: "Clear", sku: "BKM-EYE-005", price: 199, stock: 22 },
+  { id: 17, name: "Makeup Brush Set", category: "Makeup Tools", variety: "8-piece set", sku: "BKM-TOOL-001", price: 399, stock: 15 },
+  { id: 18, name: "Beauty Blender Sponge", category: "Makeup Tools", variety: "Pink", sku: "BKM-TOOL-002", price: 129, stock: 40 },
+  { id: 19, name: "Makeup Primer", category: "Face", variety: "Pore Blurring", sku: "BKM-FAC-006", price: 349, stock: 8 },
+  { id: 20, name: "Makeup Setting Spray", category: "Face", variety: "Matte Finish", sku: "BKM-FAC-007", price: 379, stock: 14 }
 ];
-const nav = ["Overview","Products","Inventory","Raw Materials","Orders","Suppliers","Customers","Sales & Reports"];
+const categories = [
+  ["Lips","Lipstick, lip tint, lip gloss, lip balm, lip liner"],
+  ["Face","Foundation, concealer, primer, powder"],
+  ["Eyes","Mascara, eyeliner, eyeshadow, brow products"],
+  ["Cheeks","Blush and cheek color"],
+  ["Makeup Tools","Brushes, sponges, puffs and accessories"],
+  ["Highlighter","Powder and liquid highlighter"],
+  ["Contour","Contour products and face palettes"],
+  ["Makeup Kits","Curated makeup sets and bundles"]
+];
+const suppliers = [
+  ["Luxe Color Cosmetics Trading","Cosmetic color products","0917-555-0101","orders@luxecolor.example"],
+  ["Prime Beauty Packaging","Tubes, jars and bottles","0917-555-0102","sales@primepack.example"],
+  ["Radiant Pigments Supply","Cosmetic pigments and mica","0917-555-0103","hello@radiantpigments.example"],
+  ["Beauty Essentials Wholesale","Brushes and makeup tools","0917-555-0104","trade@beautyessentials.example"],
+  ["Velvet Formulations Co.","Makeup bases and waxes","0917-555-0105","supply@velvetformulations.example"],
+  ["ColorCraft Manufacturing Supply","Lip and eye product components","0917-555-0106","orders@colorcraft.example"]
+];
+const rawMaterials = [
+  ["RM-001","Liquid foundation base","Base Ingredient","kg",18,5],
+  ["RM-002","Loose powder base","Base Ingredient","kg",12,4],
+  ["RM-003","Red iron oxide pigment","Pigment","kg",8,2],
+  ["RM-004","Yellow iron oxide pigment","Pigment","kg",7,2],
+  ["RM-005","Black iron oxide pigment","Pigment","kg",6,2],
+  ["RM-006","Titanium dioxide","Pigment","kg",10,3],
+  ["RM-007","Mica shimmer","Pigment","kg",9,3],
+  ["RM-008","Beeswax","Wax","kg",14,4],
+  ["RM-009","Candelilla wax","Wax","kg",8,2],
+  ["RM-010","Castor oil","Oil","L",16,5],
+  ["RM-011","Vitamin E","Additive","L",5,2],
+  ["RM-012","Lipstick tubes","Packaging","pcs",240,60],
+  ["RM-013","Compact powder cases","Packaging","pcs",120,30],
+  ["RM-014","Foundation bottles 30ml","Packaging","pcs",180,40],
+  ["RM-015","Mascara tubes","Packaging","pcs",90,25]
+];
+const nav = ["Overview","Products","Categories","Inventory","Raw Materials","Orders","Suppliers","Customers","Sales & Reports"];
 export default function Home() {
   const [section,setSection] = useState("Overview");
   const [products,setProducts] = useState(initialProducts);
@@ -29,7 +80,10 @@ export default function Home() {
     <div className="content"><div className="welcome"><div><p className="eyebrow">COSMETIC OPERATIONS</p><h2>{section==="Overview"?"Good day, Cosmetic Admin!":section}</h2><p>Manage your products, stock, orders, and business performance in one place.</p></div><div className="welcomeicon">✿</div></div>
     {notice&&<div className="notice">{notice}<button onClick={()=>setNotice("")}>×</button></div>}
     {section==="Overview"&&<><div className="stats"><article><small>PRODUCTS</small><strong>{products.length}</strong><em>Active catalog items</em></article><article><small>INVENTORY UNITS</small><strong>{products.reduce((a,p)=>a+p.stock,0)}</strong><em>Units on hand</em></article><article><small>LOW STOCK ITEMS</small><strong className="pink">{low.length}</strong><em>Needs attention</em></article><article><small>PRODUCT VALUE</small><strong>{money(products.reduce((a,p)=>a+p.price*p.stock,0))}</strong><em>Retail stock value</em></article></div><div className="panels"><article className="panel"><div className="panelhead"><div><h3>Inventory alerts</h3><p>Products with 10 units or fewer</p></div><button className="textbtn" onClick={()=>setSection("Inventory")}>View inventory →</button></div>{low.length?low.map(p=><div className="alertrow" key={p.id}><div><b>{p.name}</b><small>{p.category} · {p.variety}</small></div><strong>{p.stock} left</strong></div>):<p className="empty">No low-stock items.</p>}</article><article className="panel"><div className="panelhead"><div><h3>Quick actions</h3><p>Common management tasks</p></div></div><button className="action" onClick={()=>{setSection("Products");setShowForm(true)}}>＋ Add a product</button><button className="action" onClick={()=>setSection("Inventory")}>▤ Review inventory</button><button className="action" onClick={()=>setSection("Sales & Reports")}>▥ Open sales reports</button></article></div><article className="panel"><div className="panelhead"><div><h3>Product snapshot</h3><p>Recently listed cosmetic products</p></div><button className="textbtn" onClick={()=>setSection("Products")}>All products →</button></div><ProductTable products={products.slice(0,5)} money={money}/></article></>}
-    {(section==="Products"||section==="Inventory")&&<article className="panel"><div className="panelhead"><div><h3>{section==="Products"?"Product catalog":"Inventory levels"}</h3><p>{section==="Products"?"Manage cosmetic items, categories, and varieties.":"Monitor stock and record restocking."}</p></div>{section==="Products"&&<button className="primary" onClick={()=>setShowForm(v=>!v)}>＋ Add product</button>}</div><input className="search" placeholder="Search products, category, variety, or SKU..." value={search} onChange={e=>setSearch(e.target.value)}/>{showForm&&<form className="productform" onSubmit={addProduct}><h3>New cosmetic product</h3><input placeholder="Product name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required/><select value={form.category} onChange={e=>setForm({...form,category:e.target.value})}><option>Lips</option><option>Face</option><option>Eyes</option><option>Cheeks</option><option>Makeup Tools</option></select><input placeholder="Variety / shade" value={form.variety} onChange={e=>setForm({...form,variety:e.target.value})}/><input placeholder="SKU" value={form.sku} onChange={e=>setForm({...form,sku:e.target.value})} required/><input type="number" min="0" placeholder="Selling price" value={form.price} onChange={e=>setForm({...form,price:e.target.value})}/><input type="number" min="0" placeholder="Initial stock" value={form.stock} onChange={e=>setForm({...form,stock:e.target.value})}/><button className="primary">Save product</button></form>}<div className="tablewrap"><table><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>VARIETY</th><th>SKU</th><th>PRICE</th><th>STOCK</th>{section==="Inventory"&&<th>RESTOCK</th>}</tr></thead><tbody>{filtered.map(p=><tr key={p.id}><td><b>{p.name}</b></td><td>{p.category}</td><td>{p.variety||"—"}</td><td>{p.sku}</td><td>{money(p.price)}</td><td><span className={p.stock<=10?"stocklow":"stockok"}>{p.stock}</span></td>{section==="Inventory"&&<td><div className="restock"><input type="number" min="1" placeholder="Qty" value={restock[p.id]||""} onChange={e=>setRestock({...restock,[p.id]:e.target.value})}/><button onClick={()=>addStock(p.id)}>Add</button></div></td>}</tr>)}</tbody></table></div></article>}
+    {(section==="Products"||section==="Inventory"||section==="Categories"||section==="Suppliers"||section==="Raw Materials")&&<article className="panel"><div className="panelhead"><div><h3>{section==="Products"?"Product catalog":"Inventory levels"}</h3><p>{section==="Products"?"Manage cosmetic items, categories, and varieties.":"Monitor stock and record restocking."}</p></div>{section==="Products"&&<button className="primary" onClick={()=>setShowForm(v=>!v)}>＋ Add product</button>}</div><input className="search" placeholder="Search products, category, variety, or SKU..." value={search} onChange={e=>setSearch(e.target.value)}/>{showForm&&<form className="productform" onSubmit={addProduct}><h3>New cosmetic product</h3><input placeholder="Product name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required/><select value={form.category} onChange={e=>setForm({...form,category:e.target.value})}><option>Lips</option><option>Face</option><option>Eyes</option><option>Cheeks</option><option>Makeup Tools</option></select><input placeholder="Variety / shade" value={form.variety} onChange={e=>setForm({...form,variety:e.target.value})}/><input placeholder="SKU" value={form.sku} onChange={e=>setForm({...form,sku:e.target.value})} required/><input type="number" min="0" placeholder="Selling price" value={form.price} onChange={e=>setForm({...form,price:e.target.value})}/><input type="number" min="0" placeholder="Initial stock" value={form.stock} onChange={e=>setForm({...form,stock:e.target.value})}/><button className="primary">Save product</button></form>}<div className="tablewrap"><table><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>VARIETY</th><th>SKU</th><th>PRICE</th><th>STOCK</th>{section==="Inventory"&&<th>RESTOCK</th>}</tr></thead><tbody>{filtered.map(p=><tr key={p.id}><td><b>{p.name}</b></td><td>{p.category}</td><td>{p.variety||"—"}</td><td>{p.sku}</td><td>{money(p.price)}</td><td><span className={p.stock<=10?"stocklow":"stockok"}>{p.stock}</span></td>{section==="Inventory"&&<td><div className="restock"><input type="number" min="1" placeholder="Qty" value={restock[p.id]||""} onChange={e=>setRestock({...restock,[p.id]:e.target.value})}/><button onClick={()=>addStock(p.id)}>Add</button></div></td>}</tr>)}</tbody></table></div></article>}
+    {section==="Categories"&&<article className="panel"><div className="panelhead"><div><h3>Cosmetic product categories</h3><p>Makeup-only categories for BKM Cosmetic.</p></div><span className="countpill">{categories.length} categories</span></div><div className="tablewrap"><table><thead><tr><th>CATEGORY</th><th>INCLUDES</th></tr></thead><tbody>{categories.map(([name,description])=><tr key={name}><td><b>{name}</b></td><td>{description}</td></tr>)}</tbody></table></div></article>}
+    {section==="Suppliers"&&<article className="panel"><div className="panelhead"><div><h3>Supplier directory</h3><p>Sample supplier records for cosmetic products, ingredients and packaging.</p></div><span className="countpill">{suppliers.length} suppliers</span></div><div className="tablewrap"><table><thead><tr><th>SUPPLIER</th><th>SPECIALTY</th><th>PHONE</th><th>EMAIL</th></tr></thead><tbody>{suppliers.map(([name,specialty,phone,email])=><tr key={name}><td><b>{name}</b></td><td>{specialty}</td><td>{phone}</td><td>{email}</td></tr>)}</tbody></table></div></article>}
+    {section==="Raw Materials"&&<article className="panel"><div className="panelhead"><div><h3>Raw material inventory</h3><p>Ingredients and packaging materials used for makeup products.</p></div><span className="countpill">{rawMaterials.length} materials</span></div><div className="tablewrap"><table><thead><tr><th>CODE</th><th>MATERIAL</th><th>CATEGORY</th><th>UNIT</th><th>ON HAND</th><th>REORDER LEVEL</th></tr></thead><tbody>{rawMaterials.map(([code,name,category,unit,qty,reorder])=><tr key={code}><td>{code}</td><td><b>{name}</b></td><td>{category}</td><td>{unit}</td><td><span className={qty<=reorder?"stocklow":"stockok"}>{qty}</span></td><td>{reorder}</td></tr>)}</tbody></table></div></article>}
     {!(section==="Overview"||section==="Products"||section==="Inventory")&&<article className="panel coming"><div className="comingicon">✿</div><h3>{section}</h3><p>This section is included in the BKM Cosmetic workspace layout. Its live database functions and reports still need to be connected.</p>{section==="Raw Materials"&&<p>Track ingredients, packaging, suppliers, and material stock.</p>}{section==="Orders"&&<p>Review customer orders and fulfillment status.</p>}{section==="Suppliers"&&<p>Maintain supplier details and purchasing records.</p>}{section==="Customers"&&<p>View customer directory and purchase history.</p>}{section==="Sales & Reports"&&<p>Analyze sales trends, top products, and inventory performance.</p>}</article>}
     <footer>© 2026 BKM Company · BKM Cosmetic Management System</footer></div></section></main>;
 }
