@@ -46,3 +46,5 @@
 .sideLogout:hover{background:#fbf0f5;color:#9e496e}
 @media(max-width:900px){.storeLayout{grid-template-columns:210px minmax(0,1fr);gap:18px;padding:20px 16px 0}.sidebar{padding:16px 11px}}
 @media(max-width:680px){.storeLayout{display:block;padding:12px 12px 0}.sidebar{position:static;min-height:0;display:block;overflow:visible;padding:12px;margin-bottom:16px}.sidebarBrand{padding-bottom:12px;margin-bottom:6px}.sideLabel{display:none}.sideNav{display:flex;gap:5px;overflow-x:auto;padding:5px 0}.sideLink{flex:0 0 auto;min-height:38px;padding:9px}.categoryNav{display:flex;gap:5px;overflow-x:auto;padding:3px 0 7px}.sideCategory{flex:0 0 auto;min-height:32px;padding:7px 10px;border:1px solid #f0e5eb;border-radius:20px}.sidebarBottom{display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid #f1e8ed}.accountCard{flex:1;min-width:0;padding:7px}.accountInfo small{max-width:150px}.sideLogout{width:auto;margin:0;padding:9px 10px;white-space:nowrap}}
+
+.sideNav>button.sideLink{width:100%;border:0;background:transparent;text-align:left;cursor:pointer;font-family:inherit}.sideNav>button.sideLink.sideActive{background:#f8eaf1}
