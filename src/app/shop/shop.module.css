@@ -15,3 +15,34 @@
 .storeContent .footer{padding-bottom:30px}
 @media(max-width:900px){.storeLayout{grid-template-columns:190px minmax(0,1fr);gap:16px;padding:18px 16px 0}.sidebar{padding:16px 10px}}
 @media(max-width:680px){.storeLayout{display:block;padding:12px 12px 0}.sidebar{position:static;min-height:0;display:flex;align-items:center;gap:5px;overflow-x:auto;white-space:nowrap;padding:9px;margin-bottom:16px}.sideLabel{display:none}.sideLink{flex:0 0 auto;padding:9px}.sideCategory{display:none}.sideLogout{width:auto;flex:0 0 auto;margin:0;padding:9px}.storeContent .hero{margin-bottom:18px}.storeContent .section,.storeContent .lower{padding-left:4px;padding-right:4px}}
+
+/* Refined customer navigation */
+.storeLayout{max-width:1560px;grid-template-columns:248px minmax(0,1fr);gap:28px;padding:28px 32px 0}
+.sidebar{position:sticky;top:20px;display:flex;flex-direction:column;min-height:calc(100vh - 136px);padding:20px 14px 14px;border:1px solid #eee3e9;border-radius:18px;background:linear-gradient(180deg,#fff 0%,#fffafd 100%);box-shadow:0 12px 32px rgba(71,42,58,.055)}
+.sidebarBrand{display:flex;align-items:center;gap:11px;padding:2px 8px 22px;margin-bottom:12px;border-bottom:1px solid #f1e8ed}
+.sidebarLogo{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#f4dce8,#f9edf3);color:#a64f75;font:700 21px Georgia,serif;box-shadow:inset 0 0 0 1px #edd4e1}
+.sidebarBrand strong{display:block;color:#392d36;font-size:11px;letter-spacing:1.1px}
+.sidebarBrand small{display:block;margin-top:4px;color:#b08a9e;font-size:8px;letter-spacing:1.45px}
+.sideLabel{margin:16px 10px 8px;color:#aa98a3;font-size:9px;letter-spacing:1.35px}
+.sideNav,.categoryNav{display:grid;gap:4px}
+.sideLink{min-height:42px;margin:0;padding:10px 11px;border-radius:10px;color:#71636d;font-size:12px;transition:background .18s ease,color .18s ease}
+.navIcon{width:20px;flex:0 0 20px;text-align:center;color:#ad6b89;font-size:16px}
+.navText{flex:1}
+.sideActive{background:#f8eaf1;color:#9e496e;font-weight:700;box-shadow:inset 3px 0 #b85d83}
+.sideLink:hover{background:#fbf1f6;color:#9e496e}
+.sideCount{min-width:22px;text-align:center;margin-left:auto;background:#f0dce7;color:#9e496e;border-radius:20px;padding:4px 7px;font-size:10px}
+.sideCategory{display:flex;align-items:center;gap:10px;min-height:36px;padding:8px 12px 8px 15px;color:#786b75;font-size:11px;transition:background .18s ease,color .18s ease}
+.categoryDot{width:6px;height:6px;border-radius:50%;background:#dfb7ca}
+.sideCategory:hover,.categoryActive{background:#fbf0f5;color:#9e496e}
+.categoryActive{font-weight:700}
+.categoryActive .categoryDot{background:#b85d83;box-shadow:0 0 0 3px #f3dce7}
+.sidebarBottom{margin-top:auto;padding-top:20px}
+.accountCard{display:flex;align-items:center;gap:10px;padding:12px 9px;border:1px solid #f0e5eb;border-radius:12px;background:#fff}
+.accountAvatar{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:50%;background:#f5e3ec;color:#a34e73;font-weight:700;font-size:12px}
+.accountInfo{min-width:0}
+.accountInfo strong{display:block;color:#554650;font-size:10px}
+.accountInfo small{display:block;max-width:150px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a18f9a;font-size:9px}
+.sideLogout{display:flex;align-items:center;gap:9px;margin-top:9px;padding:10px 11px;border:0;background:transparent;color:#9b7186;font-size:11px}
+.sideLogout:hover{background:#fbf0f5;color:#9e496e}
+@media(max-width:900px){.storeLayout{grid-template-columns:210px minmax(0,1fr);gap:18px;padding:20px 16px 0}.sidebar{padding:16px 11px}}
+@media(max-width:680px){.storeLayout{display:block;padding:12px 12px 0}.sidebar{position:static;min-height:0;display:block;overflow:visible;padding:12px;margin-bottom:16px}.sidebarBrand{padding-bottom:12px;margin-bottom:6px}.sideLabel{display:none}.sideNav{display:flex;gap:5px;overflow-x:auto;padding:5px 0}.sideLink{flex:0 0 auto;min-height:38px;padding:9px}.categoryNav{display:flex;gap:5px;overflow-x:auto;padding:3px 0 7px}.sideCategory{flex:0 0 auto;min-height:32px;padding:7px 10px;border:1px solid #f0e5eb;border-radius:20px}.sidebarBottom{display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid #f1e8ed}.accountCard{flex:1;min-width:0;padding:7px}.accountInfo small{max-width:150px}.sideLogout{width:auto;margin:0;padding:9px 10px;white-space:nowrap}}
