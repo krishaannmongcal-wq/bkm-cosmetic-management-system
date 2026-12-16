@@ -69,7 +69,11 @@ export default function Home() {
   const [form,setForm] = useState({name:"",category:"Lips",variety:"",sku:"",price:"",stock:""});
   const [notice,setNotice] = useState("Welcome to your BKM Cosmetic workspace.");
   const [restock,setRestock] = useState({});
-  const low = products.filter(p=>p.stock<=10);\n  const totalUnits = products.reduce((a,p)=>a+p.stock,0);\n  const stockValue = products.reduce((a,p)=>a+p.price*p.stock,0);\n  const categoryStats = categories.map(([name])=>({name,count:products.filter(p=>p.category===name).length,units:products.filter(p=>p.category===name).reduce((a,p)=>a+p.stock,0)}));\n  const topStocked = [...products].sort((a,b)=>b.stock-a.stock).slice(0,5);
+  const low = products.filter(p=>p.stock<=10);
+  const totalUnits = products.reduce((a,p)=>a+p.stock,0);
+  const stockValue = products.reduce((a,p)=>a+p.price*p.stock,0);
+  const categoryStats = categories.map(([name])=>({name,count:products.filter(p=>p.category===name).length,units:products.filter(p=>p.category===name).reduce((a,p)=>a+p.stock,0)}));
+  const topStocked = [...products].sort((a,b)=>b.stock-a.stock).slice(0,5);
   const filtered = useMemo(()=>products.filter(p=>[p.name,p.category,p.variety,p.sku].join(" ").toLowerCase().includes(search.toLowerCase())),[products,search]);
   const money = n => "₱"+Number(n||0).toLocaleString("en-PH");
   function addProduct(e){e.preventDefault(); if(!form.name.trim()||!form.sku.trim())return;setProducts(p=>[{...form,id:Date.now(),price:Number(form.price)||0,stock:Number(form.stock)||0},...p]);setForm({name:"",category:"Lips",variety:"",sku:"",price:"",stock:""});setShowForm(false);setNotice("Product added to this preview.");}
