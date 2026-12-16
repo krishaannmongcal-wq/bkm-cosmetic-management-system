@@ -5,7 +5,6 @@ const db=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.NEXT_PUBL
 const ORG="a26c933e-a26e-4df7-9acd-0317628c93cc";
 import styles from "./shop.module.css";
 
-const catalog=[];
 const peso=n=>"₱"+Number(n).toLocaleString("en-PH");
 export default function ShopPage(){
  const [catalog,setCatalog]=useState([]),[loading,setLoading]=useState(true),[items,setItems]=useState([]),[query,setQuery]=useState(""),[category,setCategory]=useState("All"),[name,setName]=useState(""),[email,setEmail]=useState(""),[address,setAddress]=useState(""),[orders,setOrders]=useState([]),[message,setMessage]=useState("");
