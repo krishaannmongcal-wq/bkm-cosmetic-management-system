@@ -92,3 +92,13 @@
 .storeContent .lower{grid-template-columns:minmax(0,1fr)}
 .storeContent .checkoutInside{margin-top:22px;padding-top:20px;border-top:1px solid #f0e3ea}
 .storeContent .checkoutInside .form{max-width:720px}
+
+/* Dedicated My Cart page: checkout is no longer shown beneath the product catalog */
+.cartPage{max-width:1040px;margin:18px auto 40px;padding:0 8px}
+.cartPageHead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px}
+.cartPageHead h2{font:500 30px Georgia,serif;margin:7px 0}
+.continueShopping{border:1px solid #ead5e1;background:#fff;color:#a34e73;border-radius:9px;padding:11px 15px;font-size:11px;font-weight:700;cursor:pointer}
+.cartPage .lower{display:grid;grid-template-columns:minmax(0,1fr);max-width:none;margin:0;padding:0}
+.cartPage .box{width:100%;padding:24px}
+.cartPage .checkoutInside{max-width:760px}
+@media(max-width:600px){.cartPage{padding:0 2px}.cartPageHead{align-items:flex-start;flex-direction:column}.cartPage .box{padding:16px}}
