@@ -264,3 +264,50 @@
  .shell .stats strong{font-size:25px}
  .shell .panel{padding:16px;border-radius:13px}
 }
+
+
+/* BKM Cosmetic — soft pink admin theme */
+.shell{
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(246,205,224,.42),transparent 34%),
+    radial-gradient(ellipse at 92% 0%,rgba(239,190,214,.28),transparent 32%),
+    #fff8fb;
+  color:#493541;
+}
+.shell .sidebar{
+  background:linear-gradient(165deg,#f5dce8 0%,#efcddd 52%,#e8c2d5 100%);
+  box-shadow:10px 0 30px rgba(164,103,133,.10);
+  border-right:1px solid #edcada;
+}
+.shell .brand b{color:#75445d}
+.shell .brand small{color:#986b82}
+.shell .brandmark{background:linear-gradient(145deg,#d98eaf,#bd6f96);color:#fff}
+.shell .orgtag{background:rgba(255,255,255,.55);border:1px solid #e7bfd1;color:#87516b}
+.shell .sidebar nav button{color:#795267}
+.shell .sidebar nav button:hover{background:rgba(255,255,255,.5)}
+.shell .sidebar nav button.active{
+  color:#874563;
+  background:linear-gradient(100deg,rgba(255,255,255,.9),rgba(255,255,255,.55));
+  box-shadow:inset 3px 0 #c66f96,0 4px 12px rgba(153,89,122,.08)
+}
+.shell .topbar{background:rgba(255,250,252,.9);border-bottom-color:#f0dce6}
+.shell .topbar h1{color:#593d4d}
+.shell .welcome{
+  border-color:#efd0df;
+  background:linear-gradient(115deg,#f7dfe9 0%,#fff5f9 55%,#f3d9e6 100%);
+}
+.shell .welcomeicon{color:#c16f96}
+.shell .stats article,.shell .panel{
+  border-color:#f0dfe8;
+  background:linear-gradient(145deg,#fff 0%,#fff9fc 100%);
+}
+.shell .stats article:after{background:linear-gradient(145deg,#f8e1ec,#fff5f9)}
+.shell .primary{background:linear-gradient(135deg,#d88eae,#bd6d96);box-shadow:0 7px 16px rgba(189,109,150,.2)}
+.shell .action{border-color:#efdce6;background:#fffafd}
+.shell th{background:#fff3f8;color:#94677d}
+.shell tbody tr:hover{background:#fff7fa}
+.shell .productform{background:linear-gradient(145deg,#fff5f9,#fff)}
+.shell .metricgrid>div,.shell .healthstats>div{background:#fff5f9}
+.shell .tablewrap{border-color:#f1e1e9}
+.shell .productform input:focus,.shell .productform select:focus,.shell .restock input:focus,.shell input.search:focus{border-color:#d995b3;box-shadow:0 0 0 3px rgba(217,149,179,.16)}
+@media(max-width:650px){.shell .sidebar{background:linear-gradient(165deg,#f5dce8,#e8c2d5)}}
