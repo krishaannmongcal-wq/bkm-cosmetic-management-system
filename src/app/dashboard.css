@@ -168,3 +168,99 @@
  .shell .product-catalog-panel{padding:15px 11px}
  .shell .product-catalog-head{align-items:flex-start}
 }
+
+
+/* BKM Cosmetic — refined editorial luxury dashboard */
+.shell{
+  --admin-ink:#352735;--admin-muted:#8f7f8c;--admin-line:#eee3ea;
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(231,194,211,.18),transparent 30%),
+    #f8f6f8;
+  color:#352735;
+}
+.shell .sidebar{
+  width:270px;
+  background:linear-gradient(165deg,#342437 0%,#422b3b 52%,#2d2230 100%);
+  padding:30px 18px 22px;
+  box-shadow:12px 0 35px rgba(49,31,45,.09);
+}
+.shell .brand{padding:0 10px 34px}
+.shell .brandmark{
+  width:48px;height:48px;border-radius:16px;
+  background:linear-gradient(145deg,#e8b9ce,#b66a91);
+  color:#fff;font-size:28px;box-shadow:0 8px 22px rgba(204,132,165,.25)
+}
+.shell .brand b{font-family:Georgia,serif;font-size:19px;letter-spacing:2.8px}
+.shell .brand small{letter-spacing:1.6px;color:#d7c3d0}
+.shell .orgtag{border-radius:30px;padding:11px 14px;background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.12);color:#f0c8d9}
+.shell .sidebar nav{gap:7px}
+.shell .sidebar nav button{padding:13px 14px;border-radius:11px;font-size:12px;letter-spacing:.1px}
+.shell .sidebar nav button.active{background:linear-gradient(100deg,rgba(227,172,198,.25),rgba(227,172,198,.08));box-shadow:inset 3px 0 #e7aec8}
+.shell .main{background:transparent}
+.shell .topbar{
+  height:88px;padding:0 clamp(24px,4vw,54px);
+  background:rgba(255,255,255,.86);border-bottom:1px solid rgba(235,225,233,.9);
+  backdrop-filter:blur(18px)
+}
+.shell .topbar h1{font-family:Georgia,serif;font-size:25px;font-weight:500;letter-spacing:-.3px}
+.shell .topbar small{letter-spacing:1.8px}
+.shell .content{max-width:1540px;padding:34px clamp(24px,4vw,54px) 30px}
+.shell .welcome{
+  min-height:158px;padding:31px 36px;border-radius:20px;
+  border:1px solid #efdce6;
+  background:linear-gradient(115deg,#f4e2eb 0%,#fbf5f8 54%,#f0e0e9 100%);
+  box-shadow:0 12px 32px rgba(85,49,70,.045)
+}
+.shell .welcome h2{font-family:Georgia,serif;font-weight:500;font-size:29px;letter-spacing:-.4px}
+.shell .welcome p:not(.eyebrow){font-size:13px;max-width:540px}
+.shell .welcomeicon{font-size:57px;color:#bd7898}
+.shell .eyebrow{letter-spacing:2px;font-size:9px}
+.shell .stats{gap:17px;margin:0 0 22px}
+.shell .stats article{
+  border:1px solid #eee4ea;border-radius:17px;padding:23px 23px 21px;
+  background:linear-gradient(145deg,#fff 0%,#fdfafd 100%);
+  box-shadow:0 7px 22px rgba(57,37,52,.035)
+}
+.shell .stats article:after{width:100px;height:100px;right:-26px;top:-32px;background:linear-gradient(145deg,#f8eaf1,#fdf7fa)}
+.shell .stats small{letter-spacing:1.4px;font-size:9px}
+.shell .stats strong{font-family:Georgia,serif;font-size:31px;font-weight:500;margin:16px 0 7px}
+.shell .stats em{font-size:10px}
+.shell .panels,.shell .chartgrid{gap:18px}
+.shell .panel{
+  padding:24px;border:1px solid #eee4ea;border-radius:17px;
+  box-shadow:0 7px 24px rgba(57,37,52,.035);
+  background:rgba(255,255,255,.94)
+}
+.shell .panelhead{margin-bottom:20px}
+.shell .panelhead h3,.shell .productform h3{font-family:Georgia,serif;font-size:18px;font-weight:500}
+.shell .panelhead p{font-size:11px}
+.shell .action{border-radius:11px;padding:14px 15px;background:#fff;border-color:#eee4ea}
+.shell .primary{border-radius:10px;padding:12px 18px;background:linear-gradient(135deg,#c77d9f,#a6537b);box-shadow:0 7px 16px rgba(166,83,123,.18)}
+.shell .secondary{border-radius:10px}
+.shell .tablewrap{border:1px solid #f0e7ed;border-radius:13px}
+.shell table{font-size:12px}
+.shell th{padding:15px 14px;background:#faf6f9;font-size:9px;letter-spacing:1.1px}
+.shell td{padding:15px 14px}
+.shell tbody tr:hover{background:#fdf8fb}
+.shell .productform{border-radius:15px;padding:21px;background:linear-gradient(145deg,#fcf7fa,#fff)}
+.shell .productform input,.shell .productform select,.shell .restock input,.shell input.search{border-radius:10px;padding:12px 13px;background:#fff}
+.shell .countpill,.shell .charttag{border-radius:30px;padding:7px 12px}
+.shell .metricgrid>div,.shell .healthstats>div{border-radius:13px;padding:15px;background:#fcf8fa}
+.shell .metricgrid strong{font-family:Georgia,serif;font-size:24px;font-weight:500}
+.shell .coming{border-radius:18px}
+.shell footer{padding:24px 12px 10px;letter-spacing:.4px}
+@media(max-width:900px){
+ .shell .sidebar{width:230px}
+ .shell .content{padding:22px 18px}
+}
+@media(max-width:650px){
+ .shell .sidebar{width:100%}
+ .shell .topbar{padding:14px 17px}
+ .shell .topbar h1{font-size:21px}
+ .shell .content{padding:15px 13px 20px}
+ .shell .welcome{min-height:130px;padding:22px 19px;border-radius:15px}
+ .shell .welcome h2{font-size:23px}
+ .shell .stats article{padding:17px}
+ .shell .stats strong{font-size:25px}
+ .shell .panel{padding:16px;border-radius:13px}
+}
