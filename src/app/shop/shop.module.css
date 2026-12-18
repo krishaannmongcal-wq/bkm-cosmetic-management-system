@@ -87,3 +87,8 @@
 .notificationEmpty{padding:13px 3px;line-height:1.6}
 .notificationLink{width:100%;margin-top:10px;padding:10px;border:0;border-radius:8px;background:#fbf0f5;color:#9f4e72;font-size:11px;font-weight:700;cursor:pointer}
 @media(max-width:680px){.storeToolbar{top:0;gap:8px;padding:9px 0;margin-bottom:15px}.toolbarSearch{height:41px;flex:1;width:auto;padding:0 11px}.toolbarActions{gap:7px}.toolbarIcon{width:40px;height:41px}.cartToolbar{height:41px;padding:0 11px;gap:6px}.cartToolbar>span:nth-child(2){display:none}.notificationPanel{right:-48px}}
+
+/* Cart now contains the complete checkout flow */
+.storeContent .lower{grid-template-columns:minmax(0,1fr)}
+.storeContent .checkoutInside{margin-top:22px;padding-top:20px;border-top:1px solid #f0e3ea}
+.storeContent .checkoutInside .form{max-width:720px}
