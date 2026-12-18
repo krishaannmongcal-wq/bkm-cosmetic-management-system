@@ -71,6 +71,9 @@ function AdminDashboard({onLogout}) {
   const [lowStockThreshold,setLowStockThreshold] = useState(10);
   const [notifyOrders,setNotifyOrders] = useState(true);
   const [notifyStock,setNotifyStock] = useState(true);
+  const [settingsLoaded,setSettingsLoaded] = useState(false);
+  useEffect(()=>{try{const saved=JSON.parse(window.localStorage.getItem("bkm-cosmetic-admin-settings")||"{}");if(typeof saved.lowStockThreshold==="number")setLowStockThreshold(saved.lowStockThreshold);if(typeof saved.notifyOrders==="boolean")setNotifyOrders(saved.notifyOrders);if(typeof saved.notifyStock==="boolean")setNotifyStock(saved.notifyStock);}catch{}finally{setSettingsLoaded(true);}},[]);
+  useEffect(()=>{if(settingsLoaded){try{window.localStorage.setItem("bkm-cosmetic-admin-settings",JSON.stringify({lowStockThreshold,notifyOrders,notifyStock}));}catch{}}},[settingsLoaded,lowStockThreshold,notifyOrders,notifyStock]);
   const [products,setProducts] = useState([]);
   const [stockMovements,setStockMovements] = useState([]);
   const [dbCategories,setDbCategories] = useState([]);
