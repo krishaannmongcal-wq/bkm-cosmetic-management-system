@@ -44,3 +44,127 @@
 .product-delete-btn{border:0;background:transparent;color:#bd5962;font-size:10px;font-weight:bold;padding:7px;cursor:pointer}
 .product-empty{text-align:center;color:var(--muted);padding:28px!important}
 @media(max-width:700px){.product-catalog-panel{padding:16px 12px}.product-catalog-head{align-items:flex-start;flex-direction:column}.product-toolbar{grid-template-columns:1fr}.product-add-btn{align-self:flex-start}}
+
+
+/* BKM Cosmetic admin — premium workspace refresh */
+.shell{
+  --admin-ink:#302431;--admin-muted:#91828e;--admin-line:#eee5eb;
+  min-height:100vh;background:#f7f5f7;color:var(--admin-ink);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+}
+.shell .sidebar{
+  width:258px;padding:27px 17px 20px;
+  background:linear-gradient(180deg,#382737 0%,#2d2230 100%);
+  border:0;color:#fff;box-shadow:8px 0 30px rgba(48,32,46,.06);
+}
+.shell .brand{padding:0 9px 30px;gap:12px}
+.shell .brandmark{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#d99ab8,#b7658c);box-shadow:0 7px 18px rgba(183,101,140,.25);font-family:Georgia,serif}
+.shell .brand b{color:#fff;font-size:17px;letter-spacing:2.5px}
+.shell .brand small{color:#cbb9c7;font-size:8px;letter-spacing:1.35px}
+.shell .orgtag{margin:0 4px 20px;padding:10px 11px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.07);color:#e7bfd0;border-radius:8px;font-size:9px;letter-spacing:1.1px}
+.shell .sidebar nav{gap:5px}
+.shell .sidebar nav button{position:relative;display:flex;align-items:center;gap:8px;padding:12px 13px;border-radius:9px;color:#cdbfca;font-size:12px;font-weight:500;transition:background .18s ease,color .18s ease,transform .18s ease}
+.shell .sidebar nav button span{width:23px;color:#d7a3ba;font-size:16px}
+.shell .sidebar nav button:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateX(2px)}
+.shell .sidebar nav button.active{background:linear-gradient(100deg,rgba(215,151,180,.24),rgba(215,151,180,.09));color:#fff;font-weight:700;box-shadow:inset 3px 0 #d995b5}
+.shell .sidebar nav button.active span{color:#f0bfd4}
+.shell .sidebottom{border-top:1px solid rgba(255,255,255,.12);padding:18px 7px 3px;color:#fff}
+.shell .sidebottom b{font-size:11px}
+.shell .sidebottom small{color:#c8b8c5;font-size:10px}
+.shell .avatar{background:#e8c3d4;color:#61394f;width:36px;height:36px}
+.shell .main{min-width:0;background:#f7f5f7}
+.shell .topbar{position:sticky;top:0;z-index:5;height:82px;padding:0 clamp(20px,3vw,42px);background:rgba(255,255,255,.94);border-bottom:1px solid #eee7ed;backdrop-filter:blur(14px)}
+.shell .topbar small{font-size:9px;letter-spacing:1.5px;color:#a0929e}
+.shell .topbar h1{font-size:22px;letter-spacing:-.45px;font-weight:700;color:#352936}
+.shell .topright{display:flex;align-items:center;gap:10px;color:#7e707b;font-size:11px}
+.shell .statusdot{width:8px;height:8px;background:#65a987;box-shadow:0 0 0 4px #eaf5ef}
+.shell .topright .secondary{margin-left:10px;padding:9px 14px;border-color:#eadfe7;color:#6d5968;font-weight:600}
+.shell .topright .secondary:hover{background:#fbf1f6;border-color:#e2c3d3;color:#a45479}
+.shell .content{max-width:1480px;padding:30px clamp(20px,3vw,42px) 24px}
+.shell .welcome{position:relative;overflow:hidden;min-height:132px;padding:25px 30px;margin-bottom:20px;border:1px solid #f0dfe8;border-radius:15px;background:linear-gradient(112deg,#f8eaf1 0%,#fbf4f7 58%,#f4e6ee 100%);box-shadow:0 5px 18px rgba(74,44,65,.025)}
+.shell .welcome:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(190,116,151,.15);border-radius:50%;right:58px;top:-120px;box-shadow:0 0 0 24px rgba(190,116,151,.035),0 0 0 48px rgba(190,116,151,.025)}
+.shell .welcome h2{font-size:23px;letter-spacing:-.5px;color:#3c2b39;margin:8px 0}
+.shell .welcome p:not(.eyebrow){font-size:12px;color:#887887;line-height:1.6}
+.shell .welcomeicon{position:relative;z-index:1;font-size:48px;color:#bd7898}
+.shell .eyebrow{font-size:9px;letter-spacing:1.5px;color:#b46489}
+.shell .notice{border:1px solid #dceee3;border-radius:10px;box-shadow:0 4px 14px rgba(51,110,79,.04);padding:12px 15px;font-size:12px}
+.shell .stats{gap:15px;margin-bottom:18px}
+.shell .stats article,.shell .panel{border:1px solid #eee7ed;border-radius:13px;background:#fff;box-shadow:0 4px 18px rgba(48,34,46,.035)}
+.shell .stats article{position:relative;overflow:hidden;padding:20px 21px;transition:transform .18s ease,box-shadow .18s ease}
+.shell .stats article:hover,.shell .panel:hover{box-shadow:0 9px 26px rgba(48,34,46,.06)}
+.shell .stats article:after{content:"";position:absolute;right:-19px;top:-24px;width:76px;height:76px;border-radius:50%;background:#fbf0f5}
+.shell .stats small{position:relative;z-index:1;color:#958794;font-size:9px;letter-spacing:1.15px}
+.shell .stats strong{position:relative;z-index:1;font-size:27px;letter-spacing:-.8px;color:#382c38;margin:13px 0 6px}
+.shell .stats em{position:relative;z-index:1;color:#9b8e99;font-size:10px}
+.shell .stats .pink{color:#b65e86}
+.shell .panel{padding:21px;margin-bottom:17px}
+.shell .panelhead{margin-bottom:17px}
+.shell .panelhead h3,.shell .productform h3{font-size:14px;letter-spacing:-.15px;color:#3a2d39}
+.shell .panelhead p{font-size:11px;color:#9a8d98;line-height:1.5}
+.shell .textbtn{font-size:11px;color:#ad5c82}
+.shell .textbtn:hover{color:#7d3d60;text-decoration:underline}
+.shell .action{padding:13px 14px;border-color:#eee5eb;border-radius:9px;color:#685967;font-size:11px;transition:all .18s ease}
+.shell .action:hover{background:#fcf4f8;border-color:#e8cad9;transform:translateY(-1px)}
+.shell .primary{background:linear-gradient(135deg,#bd6c91,#a94f79);border-radius:8px;box-shadow:0 5px 12px rgba(169,79,121,.16);font-size:11px}
+.shell .primary:hover{filter:brightness(.97);transform:translateY(-1px)}
+.shell .secondary{border-radius:8px;background:#fff;color:#7b6b78;font-weight:600}
+.shell .tablewrap{border:1px solid #f0e8ee;border-radius:10px}
+.shell table{font-size:11px}
+.shell th{background:#fbf8fa;color:#978997;font-size:9px;letter-spacing:.85px;font-weight:700}
+.shell td,.shell th{padding:14px 13px;border-bottom:1px solid #f1eaf0}
+.shell tbody tr:last-child td{border-bottom:0}
+.shell tbody tr:hover{background:#fdf9fb}
+.shell td b{color:#433542;font-size:11px}
+.shell .stocklow{background:#fff0f1;color:#b65362;font-weight:700}
+.shell .stockok{color:#47876c;font-weight:600}
+.shell .productform{background:#fcf8fa;border:1px solid #eee2e9;border-radius:12px;padding:19px}
+.shell .productform input,.shell .productform select,.shell .restock input,.shell input.search{border:1px solid #e9dfe7;border-radius:8px;padding:11px 12px;color:#463744;outline:none}
+.shell .productform input:focus,.shell .productform select:focus,.shell .restock input:focus,.shell input.search:focus{border-color:#ce91ad;box-shadow:0 0 0 3px rgba(190,108,148,.1)}
+.shell .product-catalog-panel{padding:24px}
+.shell .product-catalog-head h3{font-size:19px;letter-spacing:-.4px}
+.shell .product-search,.shell .product-category-filter{border-color:#eae1e8;border-radius:9px;padding:12px 14px}
+.shell .product-search:focus,.shell .product-category-filter:focus{outline:none;border-color:#cc8eaa;box-shadow:0 0 0 3px rgba(190,108,148,.1)}
+.shell .product-table-wrap{border-radius:11px}
+.shell .product-active-pill{background:#edf7f1;color:#47876c;letter-spacing:.25px}
+.shell .edit-product-btn{border-color:#ebd4df;background:#fff8fb;color:#a9587d;border-radius:7px}
+.shell .edit-product-btn:hover{background:#f7e8f0}
+.shell .product-delete-btn{border-radius:7px}
+.shell .product-delete-btn:hover{background:#fff1f1}
+.shell .countpill,.shell .charttag{background:#f9edf3;color:#a95c80;border:1px solid #f0dfe8}
+.shell .metricgrid>div,.shell .healthstats>div{background:#fcf8fa;border-color:#efe6ec;border-radius:10px}
+.shell .metricbar{background:#f5edf2}
+.shell .metricbar span{background:linear-gradient(90deg,#d28eac,#ad5a82)}
+.shell .bar-track{background:#f9f0f5}
+.shell .bar-track span{background:linear-gradient(180deg,#d99bb8,#b35f86)}
+.shell .healthbar{background:#f5edf2}
+.shell .coming{padding:64px 22px}
+.shell footer{color:#a89ba6;padding:18px 12px 8px}
+@media(max-width:900px){
+ .shell .sidebar{width:220px}
+ .shell .content{padding:22px 20px}
+}
+@media(max-width:650px){
+ .shell{display:block}
+ .shell .sidebar{width:100%;padding:13px 14px 10px}
+ .shell .brand{padding:0 7px 13px}
+ .shell .orgtag{margin-bottom:10px}
+ .shell .sidebar nav{display:flex;overflow-x:auto;padding:2px 0 7px;gap:5px;scrollbar-width:thin}
+ .shell .sidebar nav button{white-space:nowrap;flex:0 0 auto;padding:10px 11px}
+ .shell .sidebar nav button.active{box-shadow:inset 0 -2px #d995b5}
+ .shell .sidebottom{display:none}
+ .shell .topbar{position:relative;height:auto;min-height:75px;padding:14px 17px;gap:10px}
+ .shell .topbar h1{font-size:19px}
+ .shell .topright{gap:7px;font-size:0}
+ .shell .topright .statusdot{margin:0}
+ .shell .topright .secondary{font-size:10px;margin-left:2px;padding:8px 10px}
+ .shell .content{padding:15px 13px 20px}
+ .shell .welcome{padding:20px 18px;min-height:116px}
+ .shell .welcomeicon{font-size:34px;padding-right:0}
+ .shell .stats{gap:10px}
+ .shell .stats article{padding:16px}
+ .shell .stats strong{font-size:23px}
+ .shell .panels,.shell .chartgrid{grid-template-columns:1fr}
+ .shell .panel{padding:16px}
+ .shell .product-catalog-panel{padding:15px 11px}
+ .shell .product-catalog-head{align-items:flex-start}
+}
