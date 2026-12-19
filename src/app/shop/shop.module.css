@@ -102,3 +102,26 @@
 .cartPage .box{width:100%;padding:24px}
 .cartPage .checkoutInside{max-width:760px}
 @media(max-width:600px){.cartPage{padding:0 2px}.cartPageHead{align-items:flex-start;flex-direction:column}.cartPage .box{padding:16px}}
+
+/* Checkout layout inspired by the provided customer checkout reference */
+.checkoutGrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.9fr);gap:18px;align-items:start}
+.checkoutMain{display:grid;gap:16px;min-width:0}
+.checkoutMain .box{padding:26px}
+.checkoutForm{display:grid;gap:11px;margin-top:18px}
+.checkoutForm input,.checkoutForm textarea,.checkoutForm select{width:100%;min-height:46px;padding:12px 14px;border:1px solid #e8dce3;border-radius:9px;background:#fff;color:#453640;font:13px Arial,Helvetica,sans-serif}
+.checkoutForm textarea{min-height:92px;resize:vertical}
+.checkoutForm input:focus,.checkoutForm textarea:focus,.checkoutForm select:focus{outline:none;border-color:#c985a4;box-shadow:0 0 0 3px rgba(184,93,131,.12)}
+.checkoutSummary{position:sticky;top:84px;min-width:0}
+.checkoutSummary .box{padding:25px}
+.summaryLine{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #f0e7ec;font-size:12px}
+.summaryLine>div{min-width:0}
+.summaryLine b{display:block;color:#51424b;font-size:11px;font-weight:600;line-height:1.5}
+.summaryLine small{display:block;margin-top:5px;color:#a18e99;font-size:10px}
+.summaryLine strong{white-space:nowrap;color:#493943;font-size:11px}
+.summaryTotal{display:flex;justify-content:flex-end;align-items:flex-end;gap:22px;padding:18px 0 8px;color:#8f7e88;font-size:11px}
+.summaryTotal b{color:#352832;font:700 24px Georgia,serif}
+.summaryHint{margin:8px 0 14px;color:#9b8d95;font-size:11px;line-height:1.5}
+.placeOrderButton{width:100%;min-height:47px;margin:8px 0 10px;font-size:12px}
+.checkoutSummary .muted{margin:5px 0 0}
+@media(max-width:850px){.checkoutGrid{grid-template-columns:minmax(0,1fr)}.checkoutSummary{position:static;grid-row:1}.checkoutMain .box,.checkoutSummary .box{padding:20px}}
+@media(max-width:600px){.checkoutGrid{gap:12px}.checkoutMain .box,.checkoutSummary .box{padding:17px}.summaryTotal b{font-size:22px}}
