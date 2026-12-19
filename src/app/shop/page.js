@@ -18,7 +18,53 @@ export default function ShopPage(){
  const total=items.reduce((s,p)=>s+p.price*p.qty,0),count=items.reduce((s,p)=>s+p.qty,0);
  const shown=useMemo(()=>catalog.filter(p=>[p.name,p.category,p.shade].join(" ").toLowerCase().includes(query.toLowerCase())),[catalog,query]);
  function add(p){if(!p.stock){setMessage(p.name+" is currently out of stock.");return;}setItems(old=>{const f=old.find(x=>x&&x.id===p.id);if(f&&f.qty>=p.stock){setMessage("You have added all available stock of "+p.name+".");return old;}return f?old.filter(x=>x&&x.id).map(x=>x.id===p.id?{...x,qty:Math.min(x.qty+1,p.stock)}:x):[...old,{...p,qty:1}]});setMessage(p.name+" added to cart.");}
- async function checkout(e){e.preventDefault();if(checkoutBusy)return;if(!authUser){setMessage("Please sign in again before placing your order.");return;}if(!items.length){setMessage("Your cart is empty. Add products before checkout.");return;}if(!name.trim()||!email.trim()||!phone.trim()||(deliveryMethod==="delivery"&&!address.trim())||(deliveryMethod==="pickup"&&!pickupBranch)){setMessage("Please complete your name, email, and the required delivery details.");return;}setCheckoutBusy(true);setMessage("Placing your order…");try{const {data,error}=await db.rpc("place_customer_order",{p_customer_name:name.trim(),p_customer_email:email.trim(),p_shipping_address:address.trim(),p_items:items.filter(x=>x&&x.id&&Number(x.qty)>0).map(x=>({product_id:x.id,quantity:x.qty})),p_delivery_method:deliveryMethod,p_payment_method:paymentMethod,p_pickup_branch:deliveryMethod==="pickup"?pickupBranch:null});if(error)throw error;if(!data?.order_number)throw new Error("The order was not confirmed by the server. Your cart has been kept; please try again.");setItems([]);setAddress("");const selectedBranch=branches.find(b=>b.code===pickupBranch)?.name||pickupBranch;setMessage("Your order has been placed successfully. Order number: "+data.order_number+" · "+(deliveryMethod==="pickup"?"Pickup at "+selectedBranch:"Delivery")+" · "+paymentMethod.replaceAll("_"," "));const {data:rows}=await db.from("orders").select("id,order_number,status,total,created_at,delivery_method,payment_method,pickup_branch,shipping_address").eq("customer_id",authUser.id).eq("org_id",ORG).order("created_at",{ascending:false});const ids=(rows||[]).filter(o=>o&&o.id).map(o=>o.id);let itemRows=[];if(ids.length){const {data:details}=await db.from("order_items").select("order_id,product_name,quantity,unit_price,line_total").in("order_id",ids);itemRows=details||[];}setOrders((rows||[]).filter(o=>o&&o.id).map(o=>({...o,items:itemRows.filter(i=>i&&i.order_id===o.id),date:new Date(o.created_at).toLocaleDateString("en-PH"),total:Number(o.total)||0})));setActiveView("orders");}catch(err){setMessage("Order could not be placed: "+(err.message||"Please try again."));}finally{setCheckoutBusy(false);}}
+ async function checkout(e){
+  e.preventDefault();
+  if(checkoutBusy)return;
+  if(!authUser?.id){setMessage("Your customer session has expired. Please sign in again.");return;}
+  const orderItems=items.filter(x=>x&&typeof x.id==="string"&&Number.isInteger(Number(x.qty))&&Number(x.qty)>0).map(x=>({product_id:x.id,quantity:Number(x.qty)}));
+  if(!orderItems.length){setMessage("Your cart is empty. Add an available product before checkout.");return;}
+  if(orderItems.length!==items.length){setMessage("Your cart contains an invalid item. Remove it and add the product again.");return;}
+  if(!name.trim()||!email.trim()||!phone.trim()||(deliveryMethod==="delivery"&&!address.trim())||(deliveryMethod==="pickup"&&!pickupBranch)){setMessage("Please complete your name, email, contact number, and required delivery details.");return;}
+  if(!["delivery","pickup"].includes(deliveryMethod)){setMessage("Please choose delivery or branch pickup.");return;}
+  if(!["cash_on_delivery","cash_on_pickup","gcash","maya"].includes(paymentMethod)){setMessage("Please choose a valid payment method.");return;}
+  if(deliveryMethod==="delivery"&&paymentMethod==="cash_on_pickup"){setMessage("Cash on Pickup is only available for branch pickup.");return;}
+  if(deliveryMethod==="pickup"&&paymentMethod==="cash_on_delivery"){setMessage("Cash on Delivery is only available for delivery orders.");return;}
+  setCheckoutBusy(true);
+  setMessage("Submitting your order securely…");
+  try{
+   const {data,error}=await db.rpc("place_customer_order",{
+    p_customer_name:name.trim(),
+    p_customer_email:email.trim(),
+    p_shipping_address:address.trim(),
+    p_items:orderItems,
+    p_delivery_method:deliveryMethod,
+    p_payment_method:paymentMethod,
+    p_pickup_branch:deliveryMethod==="pickup"?pickupBranch:null
+   });
+   if(error)throw error;
+   if(!data||typeof data!=="object"||!data.order_number)throw new Error("The server did not confirm this order. Your cart has been kept; please try again.");
+   const orderNumber=data.order_number;
+   const selectedBranch=branches.find(b=>b&&b.code===pickupBranch)?.name||pickupBranch;
+   setItems([]);
+   if(deliveryMethod==="delivery")setAddress("");
+   const successMessage="Your order has been placed successfully. Order number: "+orderNumber+" · "+(deliveryMethod==="pickup"?"Pickup at "+selectedBranch:"Delivery")+" · "+paymentMethod.replaceAll("_"," ");
+   setMessage(successMessage);
+   const {error:profileError}=await db.from("profiles").update({full_name:name.trim(),phone:phone.trim()}).eq("id",authUser.id);
+   if(profileError)setMessage(successMessage+" Your order is saved, but your contact number could not be saved to your profile.");
+   const {data:rows,error:ordersError}=await db.from("orders").select("id,order_number,status,total,created_at,delivery_method,payment_method,pickup_branch,shipping_address").eq("customer_id",authUser.id).eq("org_id",ORG).order("created_at",{ascending:false});
+   if(!ordersError){
+    const ids=(rows||[]).filter(o=>o&&o.id).map(o=>o.id);
+    let itemRows=[];
+    if(ids.length){const {data:details}=await db.from("order_items").select("order_id,product_name,quantity,unit_price,line_total").in("order_id",ids);itemRows=details||[];}
+    setOrders((rows||[]).filter(o=>o&&o.id).map(o=>({...o,items:itemRows.filter(i=>i&&i.order_id===o.id),date:new Date(o.created_at).toLocaleDateString("en-PH"),total:Number(o.total)||0})));
+   }
+   setActiveView("orders");
+  }catch(err){
+   const detail=[err?.message,err?.details,err?.hint].filter(Boolean).join(" · ");
+   setMessage("Order could not be placed: "+(detail||"Please check your details and available stock, then try again."));
+  }finally{setCheckoutBusy(false);}
+ }
  return <main className={styles.page}>
  <header className={styles.header}><a href="/shop" className={styles.brand}><span className={styles.logo}>B</span><span><b>BKM COSMETIC</b><small>BEAUTY, MADE FOR YOU</small></span></a></header>
  <>{!authReady?<section className={styles.section}><p>Checking your customer session…</p></section>:!authUser?<section className={styles.section} style={{maxWidth:520,margin:"48px auto",padding:"32px",background:"#fff",borderRadius:18,boxShadow:"0 12px 36px rgba(120,70,95,.10)"}}><small className={styles.eyebrow}>BKM COSMETIC CUSTOMER ACCOUNT</small><h1 style={{fontSize:32,margin:"12px 0"}}>Customer Portal</h1><p className={styles.muted}>Sign in through the shared BKM Cosmetic sign-in page to access your customer account.</p><a className={styles.cta} href="/" style={{display:"block",textAlign:"center",textDecoration:"none"}}>Go to shared sign in</a></section>:<>
