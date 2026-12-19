@@ -1,5 +1,5 @@
 "use client";
-import { db } from "@/lib/supabase";
+import { db } from "../lib/supabase";
 import {useEffect,useState} from "react";
 import {useRouter} from "next/navigation";
 const ORG="a26c933e-a26e-4df7-9acd-0317628c93cc";
