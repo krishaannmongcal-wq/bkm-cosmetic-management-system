@@ -347,3 +347,19 @@
 .shell .settings-footnote{margin:20px 0 0;color:#a08795;font-size:11px;line-height:1.6}
 @media(max-width:900px){.shell .settings-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.shell .topright>span:not(.statusdot){display:none}.shell .topright{gap:7px}.shell .settings-grid{grid-template-columns:1fr}.shell .notification-popover{right:-82px}}
+
+
+/* Product add/edit dialog */
+.product-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(25,20,24,.48);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px}
+.productform.product-modal{width:min(560px,100%);max-height:min(82vh,760px);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:16px;margin:0;padding:22px;background:var(--panel,#fff);box-shadow:0 20px 70px rgba(0,0,0,.22)}
+.product-modal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.product-modal-heading h3{font-size:20px;margin:0}
+.product-modal-close{border:0;background:transparent;color:var(--muted);font-size:27px;line-height:1;cursor:pointer;padding:2px 6px}
+.product-modal label{display:flex;flex-direction:column;gap:7px;font-size:11px;font-weight:700;color:var(--ink)}
+.product-modal label input,.product-modal label select,.product-modal label textarea{width:100%;min-width:0;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface,#fff);color:var(--ink);font:12px Arial,sans-serif}
+.product-modal label textarea{resize:vertical;min-height:78px}
+.product-modal label small{font-size:10px;color:var(--muted);font-weight:400}
+.productform-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.product-modal .product-image-preview{display:flex;align-items:center;gap:12px}
+.product-modal .productform-actions{display:flex;justify-content:flex-end;position:sticky;bottom:-22px;background:var(--panel,#fff);padding:14px 0 0;margin-top:2px}
+@media(max-width:560px){.product-modal-backdrop{padding:10px;align-items:center}.productform.product-modal{max-height:90vh;padding:17px}.productform-grid{grid-template-columns:1fr}}
