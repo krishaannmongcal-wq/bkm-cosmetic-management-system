@@ -1,5 +1,5 @@
 "use client";
-import { db } from "@/lib/supabase";
+import { db } from "../../lib/supabase";
 import {useEffect,useMemo,useState} from "react";
 const DATASETS=[
  {key:"organizations",label:"Organizations",table:"organizations"},
