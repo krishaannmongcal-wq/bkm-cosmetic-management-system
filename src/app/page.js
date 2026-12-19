@@ -2,7 +2,6 @@
 import {useEffect,useState} from "react";
 import {createClient} from "@supabase/supabase-js";
 import {useRouter} from "next/navigation";
-import "../dashboard.css";
 const db=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 const ORG="a26c933e-a26e-4df7-9acd-0317628c93cc";
 export default function SignInPage(){
