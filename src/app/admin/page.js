@@ -187,7 +187,9 @@ export default function Home(){
  async function verifySession(session){
   if(!session){setAdmin(false);setReady(true);return;}
   const {data:profile,error:profileError}=await db.from("profiles").select("role,org_id").eq("id",session.user.id).maybeSingle();
-  if(profileError||!profile||profile.org_id!==ORG||!["admin","super_admin"].includes(profile.role)){await db.auth.signOut();setAdmin(false);setError("This account does not have BKM Cosmetic admin access.");}
+  if(profileError||!profile){await db.auth.signOut();setAdmin(false);setError("Your account profile could not be loaded.");}
+  else if(profile.role==="customer"){window.location.assign("/shop");}
+  else if(profile.org_id!==ORG||!["admin","super_admin"].includes(profile.role)){setAdmin(false);setError("This account does not have BKM Cosmetic admin access.");}
   else{setAdmin(true);setError("");}
   setReady(true);
  }
@@ -195,6 +197,6 @@ export default function Home(){
  async function login(e){e.preventDefault();setBusy(true);setError("");const {data,error:loginError}=await db.auth.signInWithPassword({email:email.trim(),password});if(loginError){setError(loginError.message);setBusy(false);return;}await verifySession(data.session);setBusy(false);}
  async function logout(){await db.auth.signOut();setAdmin(false);setPassword("");setReady(true);}
  if(!ready)return <main style={{minHeight:"100vh",display:"grid",placeItems:"center",background:"#fbf3f7",color:"#493743"}}>Checking admin access…</main>;
- if(!admin)return <main style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24,background:"#fbf3f7",fontFamily:"Arial,sans-serif"}}><form onSubmit={login} style={{width:"100%",maxWidth:420,padding:32,background:"#fff",borderRadius:20,boxShadow:"0 12px 36px rgba(120,70,95,.12)"}}><div style={{fontSize:12,letterSpacing:2,color:"#b85d83",fontWeight:700}}>BKM COSMETIC ADMIN</div><h1 style={{color:"#302630",margin:"12px 0"}}>Admin sign in</h1><p style={{color:"#827582"}}>Sign in with your authorized Cosmetic Admin account.</p><label style={{display:"block",marginTop:18,fontSize:13}}>Email address</label><input type="email" autoComplete="username" required value={email} onChange={e=>setEmail(e.target.value)} style={{width:"100%",padding:13,border:"1px solid #e8dce5",borderRadius:10,marginTop:6}}/><label style={{display:"block",marginTop:14,fontSize:13}}>Password</label><input type="password" autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)} style={{width:"100%",padding:13,border:"1px solid #e8dce5",borderRadius:10,marginTop:6}}/>{error&&<p role="alert" style={{color:"#b23c58",fontSize:13}}>{error}</p>}<button disabled={busy} style={{width:"100%",marginTop:20,padding:14,border:0,borderRadius:10,background:"#b85d83",color:"#fff",fontWeight:700,cursor:"pointer"}}>{busy?"Signing in…":"Sign in to Admin Portal"}</button><p style={{fontSize:12,color:"#827582",marginTop:16}}>Customer accounts cannot access this dashboard.</p></form></main>;
+ if(!admin)return <main style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24,background:"#fbf3f7",fontFamily:"Arial,sans-serif"}}><div style={{width:"100%",maxWidth:420,padding:32,background:"#fff",borderRadius:20,boxShadow:"0 12px 36px rgba(120,70,95,.12)"}}><div style={{fontSize:12,letterSpacing:2,color:"#b85d83",fontWeight:700}}>BKM COSMETIC ADMIN</div><h1 style={{color:"#302630",margin:"12px 0"}}>Admin Portal</h1><p style={{color:"#827582"}}>{error||"Please sign in to continue."}</p><a href="/" style={{display:"block",textAlign:"center",marginTop:20,padding:14,borderRadius:10,background:"#b85d83",color:"#fff",fontWeight:700,textDecoration:"none"}}>Go to shared sign in</a></div></main>;
  return <AdminDashboard onLogout={logout}/>;
 }
