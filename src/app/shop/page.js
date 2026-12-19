@@ -1,5 +1,5 @@
 "use client";
-import { db } from "@/lib/supabase";
+import { db } from "../../lib/supabase";
 import {useEffect,useMemo,useState} from "react";
 const ORG="a26c933e-a26e-4df7-9acd-0317628c93cc";
 import styles from "./shop.module.css";
