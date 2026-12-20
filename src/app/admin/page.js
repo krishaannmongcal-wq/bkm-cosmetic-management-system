@@ -202,8 +202,8 @@ function AdminDashboard({onLogout}) {
           <div className="analytics-branch-foot">Bacolod · Silay · Talisay</div>
         </article>
       </div>
-      <div className="analytics-lower-grid">
-        <article className="analytics-chart-card"><div className="analytics-chart-head"><div><h3>Product categories</h3><p>Catalog and current stock by category</p></div></div>{categoryStats.filter(x=>x.count>0).map(x=><div className="analytics-category-row" key={x.name}><div><b>{x.name}</b><span>{x.count} products · {x.units} units</span></div><div className="analytics-category-track"><i style={{width:Math.max(3,x.count/Math.max(1,products.length)*100)+"%"}}/></div></div>)}</article>
+      <div className="analytics-lower-grid" style={{gridTemplateColumns:"1fr"}}>
+        
         <article className="analytics-chart-card"><div className="analytics-chart-head"><div><h3>Inventory watch</h3><p>Products that need replenishment</p></div><span className="analytics-chart-tag">{low.length} alerts</span></div>{low.length?low.slice(0,7).map(p=><div className="analytics-stock-row" key={p.id}><div><b>{p.name}</b><span>{p.category} · {p.sku}</span></div><strong>{p.stock} left</strong></div>):<p className="analytics-empty">All products are above the low-stock threshold.</p>}</article>
       </div>
       <article className="analytics-chart-card analytics-table-card"><div className="analytics-chart-head"><div><h3>Highest stock quantities</h3><p>Top five products by units currently available</p></div></div><ProductTable products={topStocked} money={money}/></article>
@@ -233,8 +233,8 @@ function AdminDashboard({onLogout}) {
           <div className="analytics-branch-foot">Bacolod · Silay · Talisay</div>
         </article>
       </div>
-      <div className="analytics-lower-grid">
-        <article className="analytics-chart-card"><div className="analytics-chart-head"><div><h3>Product categories</h3><p>Catalog and current stock by category</p></div></div>{categoryStats.filter(x=>x.count>0).map(x=><div className="analytics-category-row" key={x.name}><div><b>{x.name}</b><span>{x.count} products · {x.units} units</span></div><div className="analytics-category-track"><i style={{width:Math.max(3,x.count/Math.max(1,products.length)*100)+"%"}}/></div></div>)}</article>
+      <div className="analytics-lower-grid" style={{gridTemplateColumns:"1fr"}}>
+        
         <article className="analytics-chart-card"><div className="analytics-chart-head"><div><h3>Inventory watch</h3><p>Products that need replenishment</p></div><span className="analytics-chart-tag">{low.length} alerts</span></div>{low.length?low.slice(0,7).map(p=><div className="analytics-stock-row" key={p.id}><div><b>{p.name}</b><span>{p.category} · {p.sku}</span></div><strong>{p.stock} left</strong></div>):<p className="analytics-empty">All products are above the low-stock threshold.</p>}</article>
       </div>
       <article className="analytics-chart-card analytics-table-card"><div className="analytics-chart-head"><div><h3>Highest stock quantities</h3><p>Top five products by units currently available</p></div></div><ProductTable products={topStocked} money={money}/></article>
