@@ -22,9 +22,6 @@ const DATASETS=[
  {key:"payments",label:"Payments",table:"payments"},
  {key:"sales",label:"Sales",table:"sales"},
  {key:"transactions",label:"Transactions",table:"transactions"},
- {key:"demo_sales",label:"Historical Sample Sales",table:"demo_sales"},
- {key:"demo_sale_items",label:"Historical Sale Items",table:"demo_sale_items"},
- {key:"demo_inventory_movements",label:"Historical Inventory Movements",table:"demo_inventory_movements"}
 ];
 const panel={background:"#fff",border:"1px solid #f0dce7",borderRadius:16,padding:18,boxShadow:"0 5px 20px rgba(120,70,95,.05)"};
 const btn={border:"1px solid #ead5e1",background:"#fff",color:"#70465b",borderRadius:10,padding:"9px 13px",cursor:"pointer"};
