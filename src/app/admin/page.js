@@ -256,10 +256,11 @@ export default function Home(){
  const [ready,setReady]=useState(false),[admin,setAdmin]=useState(false),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[error,setError]=useState(""),[busy,setBusy]=useState(false);
  async function verifySession(session){
   if(!session){setAdmin(false);setReady(true);return;}
-  const {data:profile,error:profileError}=await db.from("profiles").select("role,org_id").eq("id",session.user.id).maybeSingle();
-  if(profileError||!profile){await db.auth.signOut();setAdmin(false);setError("Your account profile could not be loaded.");}
-  else if(profile.role==="customer"){window.location.assign("/shop");}
-  else if(profile.org_id!==ORG||!["admin","super_admin"].includes(profile.role)){setAdmin(false);setError("This account does not have BKM Cosmetic admin access.");}
+  const {data:profiles,error:profileError}=await db.from("profiles").select("role,org_id").eq("id",session.user.id).limit(1);const profile=profiles?.[0];
+  if(profileError||!profile){setAdmin(false);setError("Your account is signed in, but its BKM profile could not be verified. Please return to the sign-in page and try again.");}
+  else if(profile.role==="super_admin"){window.location.replace("/super-admin");}
+  else if(profile.role==="customer"||profile.role==="user"){window.location.replace("/shop");}
+  else if(profile.org_id!==ORG||!["admin","staff"].includes(profile.role)){setAdmin(false);setError("This account does not have BKM Cosmetic admin access.");}
   else{setAdmin(true);setError("");}
   setReady(true);
  }
@@ -267,6 +268,6 @@ export default function Home(){
  async function login(e){e.preventDefault();setBusy(true);setError("");const {data,error:loginError}=await db.auth.signInWithPassword({email:email.trim(),password});if(loginError){setError(loginError.message);setBusy(false);return;}await verifySession(data.session);setBusy(false);}
  async function logout(){await db.auth.signOut();setAdmin(false);setPassword("");setReady(true);}
  if(!ready)return <main style={{minHeight:"100vh",display:"grid",placeItems:"center",background:"#fbf3f7",color:"#493743"}}>Checking admin access…</main>;
- if(!admin)return <main style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24,background:"#fbf3f7",fontFamily:"Arial,sans-serif"}}><div style={{width:"100%",maxWidth:420,padding:32,background:"#fff",borderRadius:20,boxShadow:"0 12px 36px rgba(120,70,95,.12)"}}><div style={{fontSize:12,letterSpacing:2,color:"#b85d83",fontWeight:700}}>BKM COSMETIC ADMIN</div><h1 style={{color:"#302630",margin:"12px 0"}}>Admin Portal</h1><p style={{color:"#827582"}}>{error||"Please sign in to continue."}</p><a href="/" style={{display:"block",textAlign:"center",marginTop:20,padding:14,borderRadius:10,background:"#b85d83",color:"#fff",fontWeight:700,textDecoration:"none"}}>Go to shared sign in</a></div></main>;
+ if(!admin)return <main style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24,background:"#fbf3f7",fontFamily:"Arial,sans-serif"}}><div style={{width:"100%",maxWidth:420,padding:32,background:"#fff",borderRadius:20,boxShadow:"0 12px 36px rgba(120,70,95,.12)"}}><div style={{fontSize:12,letterSpacing:2,color:"#b85d83",fontWeight:700}}>BKM COSMETIC ADMIN</div><h1 style={{color:"#302630",margin:"12px 0"}}>Admin Portal</h1><p style={{color:"#827582"}}>{error||"Please sign in to continue."}</p><a href="/" style={{display:"block",textAlign:"center",marginTop:20,padding:14,borderRadius:10,background:"#b85d83",color:"#fff",fontWeight:700,textDecoration:"none"}}>Go to BKM Sign In</a></div></main>;
  return <AdminDashboard onLogout={logout}/>;
 }
